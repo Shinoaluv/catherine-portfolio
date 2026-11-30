@@ -4,7 +4,7 @@ export const evidenceLinks = {
   "Bridgeland High School": [
     {
       "label": "View academics",
-      "url": ""
+      "url": "/evidence/catherine-transcript.jpg"
     }
   ],
   "From Execution to Governance: How AI Reshapes Human Roles Across Career Stages": [],
