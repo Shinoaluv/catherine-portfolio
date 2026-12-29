@@ -3,10 +3,10 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { Go } from './components/Go';
 import { Home } from './pages/Home';
-import { About, Activities, Everything, Experience, Honors, NotFound, Photos, Projects, Research } from './pages/pages';
+import { About, Activities, Everything, Experience, Honors, NotFound, Projects, Research } from './pages/pages';
 import { contact } from './resumeData';
 
-const nav = [['/research', 'Research'], ['/projects', 'Projects'], ['/activities', 'Activities'], ['/experience', 'Work & service'], ['/honors', 'Honors'], ['/photos', 'Photos'], ['/about', 'About me']];
+const nav = [['/research', 'Research'], ['/projects', 'Projects'], ['/activities', 'Activities'], ['/experience', 'Work & service'], ['/honors', 'Honors'], ['/about', 'About me']];
 const titles = { ...Object.fromEntries(nav), '/everything': 'Everything' };
 // Links to sections of the old one-page site still work.
 const oldLinks = { research: '/research', projects: '/projects', activities: '/activities', experience: '/experience', service: '/experience', honors: '/honors', skills: '/#education' };
@@ -32,7 +32,7 @@ function Site() {
     <main id="main"><Routes>
       <Route index element={<Home dark={dark} toggleTheme={toggleTheme}/>}/>
       <Route path="research" element={<Research/>}/><Route path="projects" element={<Projects/>}/><Route path="activities" element={<Activities/>}/>
-      <Route path="experience" element={<Experience/>}/><Route path="honors" element={<Honors/>}/><Route path="photos" element={<Photos/>}/>
+      <Route path="experience" element={<Experience/>}/><Route path="honors" element={<Honors/>}/><Route path="photos" element={<Navigate to="/about?open=cameras" replace/>}/>
       <Route path="about" element={<About/>}/><Route path="everything" element={<Everything/>}/><Route path="*" element={<NotFound/>}/>
     </Routes></main>
     <footer id="contact" className="foot"><div className="wrap">

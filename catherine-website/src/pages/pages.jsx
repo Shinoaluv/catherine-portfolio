@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { sections, honors, photos, contact } from '../resumeData';
+import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { sections, honors, contact } from '../resumeData';
 import { Entries, PageHead } from '../components/Entries';
 import { DrinkBar } from '../components/DrinkBar';
 import { Media } from '../components/Media';
@@ -29,18 +29,6 @@ export function Honors() {
   const [k, setK] = useState('All');
   return <><PageHead title="Honors and awards" intro="Robotics, engineering, science, research, and photography."><Filter label="Filter by level" options={['All', 'International', 'National', 'State', 'Regional', 'District']} value={k} onChange={setK}/></PageHead><div className="wrap"><HonorList level={k}/></div></>;
 }
-export function Photos() {
-  const [i, setI] = useState(0); const p = photos[i]; const step = n => setI((i + n + photos.length) % photos.length); const x0 = useRef(null);
-  return <><PageHead title="Photos" intro="Portraits, cityscapes, nature, and special occasions. I’ve been a freelance photographer since 2021."/>
-    <section className="wrap" aria-label="Photo viewer" onKeyDown={e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); }}>
-      <div className="cam">
-        <div className="lcd" onPointerDown={e => { x0.current = e.clientX; }} onPointerUp={e => { const dx = e.clientX - x0.current; if (Math.abs(dx) > 40) step(dx > 0 ? -1 : 1); }}><img key={p.src} src={`${p.src[0] === '/' ? '' : '/photos/'}${p.src}.webp`} width={p.w} height={p.h} alt={p.alt} draggable="false"/>{p.stamp && <span className="date-stamp">{p.stamp}</span>}</div>
-        <div className="cam-side"><div className="pad"><button type="button" aria-label="Previous photo" onClick={() => step(-1)}><ChevronLeft/></button><span aria-hidden="true">{i + 1}/{photos.length}</span><button type="button" aria-label="Next photo" onClick={() => step(1)}><ChevronRight/></button></div>
-          <div aria-live="polite"><h2>{p.title}</h2>{p.camera && <p>{p.camera}</p>}</div></div>
-      </div>
-      <a className="btn btn-fill" href={contact.vsco} target="_blank" rel="noreferrer">See my full portfolio on VSCO<ArrowUpRight size={18} aria-hidden="true"/></a>
-    </section></>;
-}
 const pic = (img, text, w = 825, h = 1100) => ({ img, w, h, text }), clip = (video, text) => ({ video, w: 540, h: 960, text });
 const likes = [
   ['pink', 'Pink', 'And Hello Kitty', 'Pink is my favorite color. You may have noticed. I also love Hello Kitty, so of course we took a photo together.', [pic('hello-kitty', 'Me and Hello Kitty'), pic('cardigan', 'Pink cardigan, taken on my Lumix')]],
@@ -52,6 +40,7 @@ const likes = [
   ['ocean', '大海', 'The ocean', 'I love the ocean, and I love snorkeling.'],
 ];
 const roll = [
+  { img: '/photos/boston', w: 1600, h: 1200, text: 'Boston, from across the river', alt: 'Boston skyline across the Charles River with a red sailboat on the water' }, { img: '/photos/sunset', w: 1200, h: 1600, text: 'Sunset in a parking lot', alt: 'Two friends holding hands in a parking lot under an orange sunset' },
   pic('snow', 'Bundled up', 1100, 825), pic('dinner', 'Table for three'), pic('leopard', 'We coordinated'), pic('windy', 'The wind won', 1100, 825),
   pic('classroom', 'Best friends, says the shirt', 1100, 995), pic('flowers-night', 'Flowers after dark'), pic('dots', 'Polka dots and sun'), pic('bus', 'Matching shirts on the bus', 1100, 825),
   pic('cave', 'Flash on'), pic('class-selfie', 'Classroom selfie', 660, 1100),
@@ -61,13 +50,14 @@ function Likes() {
   return <section className="likes"><div className="wrap"><h2>Things I love</h2><ul>{list.map(({ id, l: [, k, t, d, m] }) => <li key={id} id={id} className={id === opened ? 'opened' : undefined}><b lang={/[一-龥]/.test(k) ? 'zh' : undefined}>{k}</b><div><h3>{t}</h3><p>{d}</p>{id === 'drinks' && <a className="btn btn-line" href="#mix">Mix a drink</a>}{m && <Media items={m}/>}</div></li>)}</ul></div></section>;
 }
 export function About() {
-  const [, opened] = useOpened(likes.map(l => ({ id: l[0] }))); const cams = <section className="wrap cams"><div><h2>Two cameras</h2>
+  const [, opened] = useOpened([{ id: 'photos' }, ...likes.map(l => ({ id: l[0] }))]); const cams = <section className="wrap cams" id="cameras"><div><h2>Two cameras</h2>
     <p>My first camera is a Panasonic Lumix DMC-S3. I’ve had it since I was five, and it’s the reason I take photos at all. The second is a Canon PowerShot ELPH 360 HS that I bought with my own money. They’re like my babies.</p>
-    <p>I also run Cat’s Shop, where I resell on Depop, Vinted, and eBay. I do my own product photography.</p><Go className="btn btn-line" to="/photos">See my photos</Go></div>
+    <p>I also run Cat’s Shop, where I resell on Depop, Vinted, and eBay. I do my own product photography.</p>
+    <p>I’ve been a freelance photographer since 2021: portraits, cityscapes, nature, and special occasions.</p><a className="btn btn-fill" href={contact.vsco} target="_blank" rel="noreferrer">See my full portfolio on VSCO<ArrowUpRight size={18} aria-hidden="true"/></a></div>
     <figure className="print tilt"><img src="/photos/photobooth.webp" width="1206" height="1588" alt="Photo booth strips on a dark table beside my silver Lumix camera" loading="lazy"/><figcaption>The Lumix, top right</figcaption></figure></section>;
-  const film = <section className="wrap block roll" id="roll"><h2>Camera roll</h2><p className="muted">Friends, dinners, and a lot of flash.</p><Media items={roll}/></section>;
+  const film = <section className="wrap block roll" id="roll"><h2>Camera roll</h2><p className="muted">Friends, dinners, sunsets, and a lot of flash.</p><Media items={roll}/></section>;
   return <><PageHead title="About me" intro="The parts of me that don’t fit on a résumé."/>
-    {opened ? <><Likes/>{cams}{film}</> : <>{cams}{film}<Likes/></>}
+    {opened === 'photos' ? <>{film}{cams}<Likes/></> : opened ? <><Likes/>{cams}{film}</> : <>{cams}{film}<Likes/></>}
     <section className="wrap block" id="mix"><h2>Make a drink</h2><p className="muted">I love coffee, energy drinks, and making different drinks. Your turn.</p><DrinkBar/></section></>;
 }
 

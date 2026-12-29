@@ -275,15 +275,6 @@ export const skills = [
   ['Engineering', ['Autodesk Inventor', 'Fusion 360', 'AutoCAD', 'Prompt engineering']],
 ];
 
-// Camera names and dates come from the photo files. The Boston photo already has its date printed on it.
-export const photos = [
-  { src: 'boston', w: 1600, h: 1200, title: 'Boston skyline', alt: 'Boston skyline across the Charles River with a red sailboat on the water', stamp: '', camera: 'Panasonic Lumix DMC-S3' },
-  { src: 'sunset', w: 1200, h: 1600, title: 'Sunset in a parking lot', alt: 'Two friends holding hands in a parking lot under an orange sunset', stamp: '2026 8 10', camera: 'Canon PowerShot ELPH 360 HS' },
-  { src: '/media/flower-pink', w: 825, h: 1100, title: 'Pink gerbera, low light', alt: 'A pink gerbera daisy glowing against a dark room, with sunflowers behind it', stamp: '', camera: '' },
-  { src: '/media/flower-sun', w: 825, h: 1100, title: 'Sunflower, up close', alt: 'Close-up of a sunflower with pink gerberas and small white flowers', stamp: '', camera: '' },
-  { src: 'photobooth', w: 1206, h: 1588, title: 'Photo booth strips', alt: 'Photo booth strips from Houston laid out on a dark table beside a silver Lumix camera and a beaded strap', stamp: '', camera: '' },
-];
-
 export const contact = {
   email: 'Catlin464@hotmail.com',
   github: 'https://github.com/Shinoaluv',
