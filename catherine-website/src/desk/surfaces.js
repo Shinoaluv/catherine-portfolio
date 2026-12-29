@@ -73,10 +73,11 @@ vec3 q = vK * 92.; vec3 c = floor(q); float h = h31(c); float r = length(fract(q
 if (vS > .01 && (h < vS || r > .78 * (1.05 - vS * .75))) discard;
 diffuseColor.rgb *= mix(.55, 1.08, vS) * (.9 + .2 * h31(c + 7.));`);
 };
-export function fur(geo, colorAt, len, comb, layers = 15) {
+// floor is the height of the desk in the mesh's own coordinates, so hairs never sink into it.
+export function fur(geo, colorAt, len, comb, layers = 15, floor = 0.004) {
   if (innerWidth < 760) layers = Math.round(layers * 0.65);
   const p = geo.attributes.position, n = geo.attributes.normal, ix = geo.index.array, N = p.count, P = [], K = [], S = [], C = [], R = [], I = []; const c = new THREE.Color();
-  for (let l = 0; l < layers; l++) { const t = l / (layers - 1); for (let i = 0; i < N; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), nx = n.getX(i), ny = n.getY(i), nz = n.getZ(i), L = typeof len === 'function' ? len(x, y, z) : len, k = t * t * L * 0.9; P.push(x + nx * t * L + comb[0] * k, Math.max(0.004, y + ny * t * L + comb[1] * k), z + nz * t * L + comb[2] * k); K.push(x, y, z); R.push(nx, ny, nz); S.push(t); colorAt(c, x, y, z); C.push(c.r, c.g, c.b); } for (let i = 0; i < ix.length; i++) I.push(ix[i] + l * N); }
+  for (let l = 0; l < layers; l++) { const t = l / (layers - 1); for (let i = 0; i < N; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), nx = n.getX(i), ny = n.getY(i), nz = n.getZ(i), L = typeof len === 'function' ? len(x, y, z) : len, k = t * t * L * 0.9; P.push(x + nx * t * L + comb[0] * k, Math.max(floor, y + ny * t * L + comb[1] * k), z + nz * t * L + comb[2] * k); K.push(x, y, z); R.push(nx, ny, nz); S.push(t); colorAt(c, x, y, z); C.push(c.r, c.g, c.b); } for (let i = 0; i < ix.length; i++) I.push(ix[i] + l * N); }
   const g = new THREE.BufferGeometry(); const a = (k, v, s) => g.setAttribute(k, new THREE.Float32BufferAttribute(v, s)); a('position', P, 3); a('normal', R, 3); a('color', C, 3); a('skin', K, 3); a('shell', S, 1); g.setIndex(I);
   const m = new THREE.Mesh(g, furMat); m.receiveShadow = true;
   const skin = new THREE.Mesh(geo, furMat.shadowSkin ??= new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); skin.castShadow = true; m.add(skin); return m;
