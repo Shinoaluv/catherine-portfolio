@@ -12,14 +12,10 @@ function usableUrl(value) {
 }
 
 export function EvidenceLinks({ entry }) {
-  const links = evidenceLinks[entry] || [{ label: 'View details', url: '' }];
-  if (links.length === 0) return null;
-  return <div className="evidence-links" role="group" aria-label={`Links for ${entry}`}>
-    {links.map((link, index) => {
-      const href = usableUrl(link.url);
-      const label = link.label || 'View details';
-      const content = <><FileText size={16} aria-hidden="true"/>{label}<ArrowUpRight size={15} aria-hidden="true"/></>;
-      return href ? <a className="evidence-button" key={index} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} — ${entry} (opens in a new tab)`}>{content}</a> : <button type="button" className="evidence-button" key={index} disabled aria-label={`${label} — ${entry}`}>{content}</button>;
-    })}
+  const links = (evidenceLinks[entry] || []).filter(l => usableUrl(l.url));
+  if (!links.length) return null;
+  return <div className="evidence" role="group" aria-label={`Links for ${entry}`}>
+    {links.map(l => { const href = usableUrl(l.url); const Icon = href.startsWith('/') ? FileText : ArrowUpRight;
+      return <a key={l.url} className="btn btn-line" href={href} target="_blank" rel="noreferrer">{l.label}<Icon size={16} aria-hidden="true"/></a>; })}
   </div>;
 }

@@ -1,220 +1,289 @@
-export const sections = [
-  {
-    "id": "research",
-    "title": "Research",
-    "intro": "Investigating how AI changes work, communication, and the roles people play.",
-    "items": [
+// All resume content lives here. Edit the text and the site updates everywhere.
+// Links and buttons for each entry live in evidenceLinks.js (matched by title).
+
+export const education = {
+  school: 'Bridgeland High School',
+  place: 'Cypress, Texas',
+  ceeb: '440281',
+  stats: [
+    { label: 'ACT composite', value: '36', of: '', note: 'English 35, Math 36, Reading 36' },
+    { label: 'Unweighted GPA', value: '3.9556', of: '/ 4' },
+    { label: 'Cumulative GPA', value: '6.8298', of: '/ 7' },
+    { label: 'Class rank', value: '29', of: '/ 887' },
+  ],
+};
+
+export const sections = {
+  research: {
+    title: 'Research',
+    intro: 'How AI is changing work, communication, and the roles people play.',
+    items: [
       {
-        "title": "From Execution to Governance: How AI Reshapes Human Roles Across Career Stages",
-        "role": "Research under Professor Süleyman Uludağ · University of Michigan",
-        "date": "Nov 2025 – Present",
-        "bullets": [
-          "Synthesized 40 academic, policy, and industry sources in a structured narrative literature review on skills, professional responsibilities, education, and governance.",
-          "Developed a framework describing shifts toward evaluation at entry level, integration at mid-career, and governance at senior level, distinguishing empirical findings from proposed changes.",
-          "Independently researched, wrote, and revised the review under faculty guidance; submitted to a journal for review."
-        ]
+        title: 'From Execution to Governance: How AI Reshapes Human Roles Across Career Stages',
+        role: 'Research under Professor Süleyman Uludağ, University of Michigan',
+        date: 'Nov 2025 – Present',
+        status: 'Submitted to IJSCAR, under review',
+        bullets: [
+          'Synthesized 40 academic, policy, and industry sources in a structured narrative literature review examining AI’s effects on human skills, professional responsibilities, education, and governance.',
+          'Developed a conceptual framework describing shifts toward evaluation at entry level, integration at mid-career, and governance at senior level, distinguishing empirical findings from proposed role changes.',
+          'Independently researched, wrote, and revised the review under the guidance of Professor Süleyman Uludağ.',
+        ],
       },
       {
-        "title": "AI and Workforce Readiness for Computer Scientists Across Career Stages",
-        "role": "Pioneer Academics",
-        "date": "Jun – Aug 2025",
-        "bullets": [
-          "Examined computer science career pathways from the pre-AI era through future workforce projections.",
-          "Synthesized academic literature, industry reports, and workforce datasets to evaluate skill requirements, job accessibility, AI adoption, and continuous upskilling."
-        ]
+        title: 'AI assistants for digital boundary communication and management',
+        role: 'Science Internship Program (SIP), University of California, Santa Cruz',
+        date: 'Jun 2024 – Aug 2025',
+        status: 'Co-authored paper accepted to ACM CHI 2027',
+        bullets: [
+          'Conducted Human-Computer Interaction (HCI) research on AI-powered digital boundary management systems, analyzing strategies to improve user well-being through notification filtering and prioritization.',
+          'Collaborated with a research team to design and prototype AI assistant concepts that help users establish, manage, and communicate digital boundaries, promoting healthier technology use and work-life balance.',
+          'Invited to continue beyond the internship as a co-author on “Reconfiguring AI Mediation as Inquiry Through Youth Participatory Action Research,” accepted to the CHI 2027 Conference.',
+        ],
       },
       {
-        "title": "AI assistants for digital boundary communication and management",
-        "role": "Science Internship Program · University of California, Santa Cruz",
-        "date": "Jun 2024 – Aug 2025",
-        "bullets": [
-          "Conducted HCI research on AI-powered digital boundary management, notification filtering, and prioritization to support user well-being.",
-          "Collaborated on AI assistant concepts that help people establish, manage, and communicate digital boundaries.",
-          "Invited to continue as a co-author of “Reconfiguring AI Mediation as Inquiry Through Youth Participatory Action Research,” submitted to CHI 2027."
-        ]
-      }
-    ]
+        title: 'AI and Workforce Readiness for Computer Scientists Across Career Stages',
+        role: 'Pioneer Academics',
+        date: 'Jun – Aug 2025',
+        bullets: [
+          'Examined shifts in computer science careers from the pre-AI era through future workforce projections, focusing on how emerging technologies are changing pathways into and through the field.',
+          'Synthesized academic literature, industry reports, and workforce datasets to evaluate changes in skill requirements, job market accessibility, AI adoption, and the need for continuous upskilling.',
+        ],
+      },
+    ],
   },
-  {
-    "id": "projects",
-    "title": "Independent projects",
-    "intro": "Turning research questions and community needs into initiatives of my own.",
-    "items": [
+  projects: {
+    title: 'Independent projects',
+    intro: 'Community needs and research questions I turned into something real.',
+    items: [
       {
-        "title": "Sound of the Future",
-        "role": "Cofounder & CEO",
-        "date": "May 2025 – Present",
-        "bullets": [
-          "Founded a hearing-health and Deaf/hard-of-hearing advocacy nonprofit with 5 U.S. and 2 international chapters; reached 240K+ people and distributed 1,500+ care packages.",
-          "Led school and community programs, hearing-health outreach, and educational podcasts on Spotify, iHeartRadio, and YouTube; partnered with the Hearing Health Institute on supplies and a monthly blog.",
-          "Raised $3,000+ through Benevity and market sales; secured sponsorships from Costco, Home Depot, Hopdoddy, Half Price Books, and JK Hair Salon. Invited to a KPRC 2 livestream interview and featured on KPFT Houston radio."
-        ]
+        title: 'Sound of the Future',
+        role: 'Cofounder & CEO',
+        date: 'May 2025 – Present',
+        lead: 'A nonprofit for hearing health and Deaf/hard-of-hearing advocacy.',
+        stats: [['240K+', 'people reached'], ['2,500+', 'care packages'], ['50+', 'campaigns'], ['7', 'chapters, 2 of them international']],
+        bullets: [
+          'Expanded to 5 U.S. and 2 international chapters, reached 240K+ people through community initiatives and media outreach, and distributed 2,500+ care packages and 500+ care cards.',
+          'Produced 50+ hearing-health campaigns through school and community programs; presented at STEMGO Pro TechFest and TechFest Live Expo; published educational podcasts across Spotify, iHeartRadio, Substack, and YouTube.',
+          'Built 20+ partnerships, including Kendra Scott, the Hearing Health Institute (care package supplies and a monthly blog for its newsletter), and Hearing the Call (care package distribution across the U.S. and internationally, and its speaker events).',
+          'Raised $5,000+ through Benevity and fundraisers; secured sponsorships from Costco, Home Depot, Hopdoddy, Half Price Books, Shake Shack, Impulse Academy, and JK Hair Salon.',
+          'Invited to a KPRC 2 news interview and featured on KPFT Houston radio.',
+        ],
       },
       {
-        "title": "AI & Employment Research Initiative",
-        "role": "Independent research",
-        "date": "May 2026 – Present",
-        "bullets": [
-          "Designed and conducted structured interviews with HR professionals and industry employees on hiring, job displacement, and emerging skill demands.",
-          "Coded and analyzed qualitative data to identify patterns in workforce preparation; presented findings on a self-coded public website."
-        ]
+        title: 'AI & Asian Restaurant Technology Study',
+        role: 'Independent research',
+        date: 'Jun 2026 – Present',
+        lead: 'What happens when AI can’t understand “xiaolongbao”?',
+        bullets: [
+          'Interview Asian restaurant owners and managers to identify gaps in existing AI systems, including authentic dish names, regional accents, multilingual communication, and technology adoption.',
+          'Translate that research into an AI-powered restaurant management app designed around owners’ linguistic and cultural needs, rather than requiring them to adapt to existing technology.',
+          'Prototype multilingual menu management, cross-platform ordering, automated translation, cost/profit analysis, culturally aware recommendations, and AI-assisted marketing tools.',
+          'Featured in a bilingual interview at Southern News Group, the biggest Asian American multimedia group in the U.S.',
+        ],
       },
       {
-        "title": "AI & Asian Restaurant Technology Study",
-        "role": "Independent research & app prototyping",
-        "date": "Jun 2026 – Present",
-        "bullets": [
-          "Interview Asian restaurant owners and managers about authentic dish names, regional accents, multilingual communication, and technology adoption.",
-          "Translate interviews into an AI-powered restaurant management app; prototype multilingual menus, cross-platform ordering, translation, cost/profit analysis, culturally aware recommendations, and AI-assisted marketing.",
-          "Featured in a bilingual interview at Southern News Group."
-        ]
-      }
-    ]
+        title: 'AI & Employment Research Initiative',
+        role: 'Independent research',
+        date: 'May 2026 – Present',
+        lead: 'Asking the people who hire what AI is changing.',
+        bullets: [
+          'Designed and conducted structured interviews with HR professionals and industry employees on how AI is reshaping hiring, job displacement, and emerging skill demands.',
+          'Coded and analyzed qualitative interview data to identify patterns in employment expectations and workforce preparation; presented findings on a self-coded public website.',
+        ],
+      },
+    ],
   },
-  {
-    "id": "activities",
-    "title": "Extracurricular activities",
-    "intro": "Engineering, leadership, entrepreneurship, and creative practice.",
-    "items": [
+  activities: {
+    title: 'Activities',
+    intro: 'Engineering, leadership, entrepreneurship, and creative work.',
+    items: [
       {
-        "title": "VEX Robotics",
-        "role": "Team Captain",
-        "date": "May 2024 – Present",
-        "bullets": [
-          "Lead engineering design, build strategy, project planning, task delegation, scouting, and on-field strategy; mentor elementary and middle school teams.",
-          "Led 3 consecutive World Championship qualifications, 25+ Tournament Championships, 10+ Excellence Awards, 15+ Robot Skills Championships, 2 Texas Amaze Awards, and 2 Signature Event Finalist finishes."
-        ]
+        title: 'VEX Robotics', kind: 'STEM', role: 'Team Captain', date: 'May 2024 – Present',
+        bullets: [
+          'Captain a nationally competitive robotics team, overseeing engineering design, build strategy, project planning, task delegation, and competition preparation.',
+          'Direct on-field strategy by analyzing scouting data, robot capabilities, and alliance compositions to develop match plans and make real-time decisions under pressure.',
+          'Oversee engineering documentation and mentor elementary and middle school VEX teams in design, programming, engineering notebooks, and competition strategy.',
+          'Led the team to 3 consecutive VEX World Championship qualifications, 25+ Tournament Championships, 10+ Excellence Awards, 15+ Robot Skills Championships, 2 Texas Amaze Awards, and 2 Signature Event Finalist finishes.',
+        ],
       },
       {
-        "title": "Science Olympiad",
-        "role": "Social Director",
-        "date": "Aug 2022 – Present",
-        "bullets": [
-          "Manage communications, events, competition logistics, travel itineraries, and the after-school café for an 85+ member team.",
-          "Selected among 15 of 85+ members for the Texas State Tournament for four consecutive years. Competed in 30+ events and earned 20+ medals."
-        ]
+        title: 'DoubleS', kind: 'Ventures', role: 'Founder, consumer hardware startup', date: 'Jun 2026 – Present',
+        bullets: [
+          'Founded a startup developing an ultra-thin, rechargeable tracking sticker for everyday items; led early prototyping integrating Bluetooth Low Energy (BLE), wireless charging, and a piezo buzzer.',
+          'Validated market demand through 14,000+ responses and expressions of interest to guide product development.',
+          'Selected for Startup Live Launch at Startup Revolution AI Summit 2026, a program attracting 200 startup applications, with an invitation to present DoubleS on the main stage in Skopje.',
+        ],
       },
       {
-        "title": "Technology Student Association",
-        "role": "Reporter & Leadership Team Officer",
-        "date": "Aug 2024 – Present",
-        "bullets": [
-          "Support executive communications, presentations, competition logistics, activities, and mentorship.",
-          "Earned 10+ regional and 8+ Texas State awards across engineering, data science, photography, presentation, and design, including four first-place Unique to Texas engineering events."
-        ]
+        title: 'Science Olympiad', kind: 'STEM', role: 'Social Media Director', date: 'Aug 2022 – Present',
+        bullets: [
+          'Manage communications and community-building for an 85+ member team, including social media, team events, competition logistics, travel itineraries, and the after-school café.',
+          'Selected among 15 of 85+ members to represent Bridgeland at the Texas State Tournament for four consecutive years.',
+          'Competed in 30+ events and earned 20+ medals, including 2nd in Tower at Texas State and 7th in Bungee Drop at the Golden Gate Invitational.',
+        ],
       },
       {
-        "title": "Key Club",
-        "role": "Builders Club Advisor",
-        "date": "Aug 2024 – Present",
-        "bullets": [
-          "Lead biweekly leadership and service programming for 100+ middle school students at two partner schools.",
-          "Organize service projects and mentor students while supporting volunteer coordination for 150+ Key Club members."
-        ]
+        title: 'Technology Student Association', kind: 'STEM', role: 'Reporter & Leadership Team Officer', date: 'Aug 2023 – Present',
+        bullets: [
+          'Support chapter operations through executive communications, meeting presentations, competition logistics, member activities, and mentorship of younger competitors.',
+          'Competed across engineering, data science, photography, presentation, and design; earned 10+ regional and 8 Texas State awards, including 1st place in three Unique to Texas engineering events.',
+        ],
       },
       {
-        "title": "Math UIL",
-        "role": "Calculator Applications Officer",
-        "date": "Aug 2025 – May 2026",
-        "bullets": [
-          "Mentored students through weekly practices and competition preparation. Built a centralized system for practice tests, study guides, schedules, and competition materials; coordinated logistics and communications."
-        ]
+        title: 'Freelance photography', kind: 'Creative', role: 'Photographer', date: 'Aug 2021 – Present',
+        bullets: [
+          'Photograph portraits, cityscapes, nature, and special occasions; manage a VSCO portfolio and accept paid client bookings.',
+          'Operate an eBay storefront selling original photography prints, managing online sales, customer service, order fulfillment, and storefront operations.',
+        ],
       },
       {
-        "title": "Rice Elite Tech Camp",
-        "role": "Participant",
-        "date": "Summer 2025",
-        "bullets": [
-          "Applied engineering, programming, AI, and robotics through collaborative STEM design challenges."
-        ]
+        title: 'Key Club', kind: 'Leadership', role: 'Builders Club Advisor', date: 'Aug 2023 – Present',
+        bullets: [
+          'Lead biweekly leadership and community-service programming for 100+ middle school students across two partner schools.',
+          'Organize service projects and mentor students in leadership, teamwork, and civic engagement while supporting volunteer coordination for 150+ Key Club members.',
+        ],
       },
       {
-        "title": "Code 2 College",
-        "role": "Programming & professional development",
-        "date": "Jun 2026 – Present",
-        "bullets": [
-          "Completed a 9-week web/programming course covering foundational and advanced Python alongside career and portfolio workshops.",
-          "Built Hangman, an Escape Room game, and an inventory-management system using functions, loops, dictionaries, file handling, and object-oriented programming."
-        ]
+        title: 'Pioneer Academics Alumni & Social Media Committee', kind: 'Leadership', role: 'Leadership Team Member', date: 'Aug 2025 – Present',
+        bullets: [
+          'Create educational content for Pioneer’s official social media on research opportunities, applications, productivity, and lessons from my own research experience.',
+          'Mentor current researchers through alumni workshops, advising on research design, academic writing, faculty communication, and the independent research process.',
+        ],
       },
       {
-        "title": "Pioneer Academics Alumni & Social Media Committee",
-        "role": "Leadership Team Member",
-        "date": "Aug 2025 – Present",
-        "bullets": [
-          "Create educational content for official social media on research opportunities, applications, productivity, and research experience.",
-          "Mentor current researchers through workshops on research design, academic writing, faculty communication, and independent research."
-        ]
+        title: 'Math UIL', kind: 'STEM', role: 'Calculator Applications Officer', date: 'Aug 2025 – May 2026',
+        bullets: [
+          'Mentored students through weekly Calculator Applications practices, competition strategy, and contest preparation.',
+          'Built a centralized resource system for practice tests, study guides, schedules, and competition materials; coordinated competition logistics and communications.',
+        ],
       },
       {
-        "title": "Freelance photography",
-        "role": "Photographer",
-        "date": "Aug 2021 – Present",
-        "bullets": [
-          "Photograph portraits, cityscapes, nature, and special occasions; maintain a VSCO portfolio and accept paid bookings.",
-          "Sell original prints through an eBay storefront, managing sales, customer service, fulfillment, and operations."
-        ]
+        title: 'Code2College', kind: 'STEM', role: 'Web and programming course', date: 'Summer 2026',
+        bullets: [
+          'Completed a 9-week web/programming course covering foundational and advanced Python alongside professional-development workshops in time management, career skills, and portfolio development.',
+          'Built Python applications including Hangman, an Escape Room game, and an inventory-management system using functions, loops, dictionaries, file handling, and object-oriented programming.',
+        ],
       },
       {
-        "title": "DoubleS",
-        "role": "Founder · Consumer hardware startup",
-        "date": "Jun 2026 – Present",
-        "bullets": [
-          "Developing an ultra-thin, rechargeable tracking sticker; led early prototyping with Bluetooth Low Energy, wireless charging, and a piezo buzzer.",
-          "Generated 14,000+ responses and expressions of consumer interest through market validation.",
-          "Selected for Startup Live Launch at Startup Revolution AI Summit 2026, a program attracting 200 startup applications, with an invitation to present on the main stage in Skopje."
-        ]
-      }
-    ]
+        title: 'Rice Elite Tech Camp', kind: 'STEM', role: 'Participant', date: 'Summer 2025',
+        bullets: ['Applied engineering, programming, AI, and robotics concepts through collaborative, project-based STEM design challenges.'],
+      },
+    ],
   },
-  {
-    "id": "experience",
-    "title": "Work experience",
-    "intro": "Hands-on experience in bilingual service, commerce, and restaurant operations.",
-    "items": [
+  work: {
+    title: 'Work experience',
+    intro: 'A newsroom, a restaurant, and two online shops.',
+    items: [
       {
-        "title": "YUBAI",
-        "role": "E-commercial resale business",
-        "date": "Summers 2023, 2024, 2025 & 2026",
-        "bullets": [
-          "Provided English/Mandarin customer support and resolved inquiries and order issues.",
-          "Supported product photography, outreach, order organization, QR-code systems, troubleshooting, and fulfillment."
-        ]
+        title: 'Southern News Group', role: 'Columnist', date: 'Jun 2026 – Present',
+        bullets: [
+          'Draft monthly news articles in English and Chinese on emerging technology’s impact on society, including AI, human-computer interaction, and engineering.',
+          'Conduct market research and local interviews to investigate technology’s impacts on Greater Houston communities.',
+        ],
       },
       {
-        "title": "Fang’s Bistro",
-        "role": "Restaurant Operations Assistant",
-        "date": "Jun 2026 – Present",
-        "bullets": [
-          "Created and manage the restaurant’s Instagram, produce promotional content, and redesigned menus.",
-          "Support front-of-house operations, phone inquiries, order processing, and coordination with DoorDash and other delivery services."
-        ]
-      }
-    ]
+        title: 'Cat’s Shop', role: 'Business Owner', date: 'Jun 2026 – Present',
+        bullets: [
+          'Generated $800+ in revenue reselling personal clothing, cosmetics, and other unused goods across three platforms: Depop, Vinted, and eBay.',
+          'Manage product photography, listings, pricing, customer inquiries, and negotiations; handle packaging, shipping, and tracking.',
+        ],
+      },
+      {
+        title: 'Fang’s Bistro', role: 'Restaurant Operations Assistant', date: 'Apr 2026 – Present',
+        bullets: [
+          'Created and manage the restaurant’s Instagram; produce promotional content and redesigned menus to strengthen its visual identity and customer outreach.',
+          'Support front-of-house operations by greeting customers, answering phones, processing orders, and coordinating DoorDash and third-party delivery services.',
+        ],
+      },
+      {
+        title: 'YUBAI', role: 'E-commerce resale business', date: 'Summers 2023 – 2026',
+        bullets: [
+          'Provided bilingual English/Mandarin customer support, resolving inquiries and order issues throughout the purchasing process.',
+          'Supported e-commerce operations through product photography, customer outreach, order organization, QR-code systems, troubleshooting, and fulfillment.',
+        ],
+      },
+    ],
   },
-  {
-    "id": "service",
-    "title": "Community service",
-    "intro": "Using photography, storytelling, and local organizing to bring people together.",
-    "items": [
+  service: {
+    title: 'Community service',
+    intro: 'Photography and local organizing that bring people together.',
+    items: [
       {
-        "title": "Freedomframe",
-        "role": "Founder & Photographer",
-        "date": "Apr 2026 – Present",
-        "bullets": [
-          "Founded a global photography and storytelling initiative documenting women entrepreneurs, leaders, artists, and changemakers.",
-          "Recruit photographers, writers, and ambassadors; photograph and interview featured women and direct social media, partnerships, and digital publication."
-        ]
+        title: 'Freedomframe', role: 'Founder & Photographer', date: 'Apr 2026 – Present',
+        bullets: [
+          'Founded a global photography and storytelling initiative documenting women entrepreneurs, leaders, artists, and changemakers; recruit photographers, writers, and ambassadors to expand coverage across communities.',
+          'Photograph and interview featured women; direct visual storytelling, social media, partnerships, and publication of their stories across digital platforms.',
+        ],
       },
       {
-        "title": "Between the Lines",
-        "role": "Houston Chapter Head",
-        "date": "Apr 2026 – Present",
-        "bullets": [
-          "Lead a chapter highlighting Asian and Asian American athletes; organize community pickleball sessions and a local tournament with 200+ participants, including logistics and 3D-printed prizes.",
-          "Photograph and interview local athletes and contribute written and visual features to the annual magazine."
-        ]
-      }
-    ]
-  }
+        title: 'Between the Lines', role: 'Houston Chapter Head', date: 'Apr 2026 – Present',
+        bullets: [
+          'Lead the Houston chapter of a student-led initiative highlighting Asian and Asian American athletes; organize community pickleball sessions and a local tournament with over 200 participants, coordinating logistics and 3D-printed prizes.',
+          'Photograph and interview local athletes and contribute written and visual features to the organization’s annual magazine, documenting their achievements, identities, and experiences in sports.',
+        ],
+      },
+    ],
+  },
+};
+
+// [award, level, year]
+export const honors = [
+  { group: 'Research & recognition', items: [
+    ['Co-author, paper accepted to ACM CHI 2027: “Reconfiguring AI Mediation as Inquiry Through Youth Participatory Action Research”', 'International', '2026'],
+    ['Youth Service America Everyday Young Hero Award, 1 of 50 honorees', 'International', '2026'],
+    ['USACO Bronze Division', 'National', '2025'],
+    ['College Board AP Scholar with Distinction', '', '2025, 2026'],
+    ['Invited columnist, Southern News Group, the biggest Asian American multimedia group in the U.S.', '', '2026'],
+  ] },
+  { group: 'VEX Robotics', items: [
+    ['Signature Event Tournament Finalist, #1 of 90 teams, Robot Rodeo', 'National', '2026'],
+    ['Signature Event Tournament Finalist, #2 of 75 teams, Space City', 'National', '2025'],
+    ['Signature Event Think Award, Space City', 'National', '2025'],
+    ['Tournament Champion, CREATE U.S. Open', 'National', '2024'],
+    ['Robot Skills Champion, CREATE U.S. Open', 'National', '2024'],
+    ['2× Texas Region 3 Amaze Award, qualifying for the VEX World Championship', 'State', '2025, 2026'],
+    ['Texas Region 3 Tournament Champion, qualifying for the VEX World Championship', 'State', '2024'],
+    ['Texas Region 3 Robot Skills Champion', 'State', '2024'],
+    ['25+ Tournament Championships', 'District', '2024 – 2026'],
+    ['15+ Robot Skills Championships', 'District', '2024 – 2026'],
+    ['10+ Excellence Awards', 'District', '2024 – 2026'],
+  ] },
+  { group: 'Technology Student Association', items: [
+    ['3× 1st Place, Mechanical Engineering: working drawings with a pictorial view; pictorial view of 6–12 parts; pictorial view of 2–5 parts', 'State', '2024'],
+    ['1st Place, Finish Model of a Residential Structure', 'State', '2026'],
+    ['5th Place, Photography: People, Portrait', 'State', '2026'],
+    ['TSA Lone Star Degree & Texan Degree', '', '2025'],
+    ['3× 1st Place, Mechanical Engineering, same three events', 'Regional', '2024'],
+    ['1st Place, Data Science and Analytics', 'Regional', '2025'],
+    ['1st Place, Finish Model of a Residential Structure', 'Regional', '2026'],
+    ['1st Place, Prepared Presentation', 'Regional', '2026'],
+    ['1st Place, Photography: People, Portrait', 'Regional', '2026'],
+    ['3rd Place, Photography: People, Children', 'Regional', '2026'],
+    ['3rd Place, Senior Solar Sprint', 'Regional', '2025'],
+  ] },
+  { group: 'Science Olympiad', items: [
+    ['2nd Place, Tower, Texas State Tournament, of 50 teams', 'State', '2025'],
+    ['7th Place, Bungee Drop, Golden Gate Invitational, of 70 teams', 'National', '2026'],
+    ['Regional placements across multiple events', 'Regional', '2024 – 2026'],
+    ['15× placements across multiple events', 'District', '2024 – 2026'],
+  ] },
 ];
+
+export const skills = [
+  ['Languages', ['English (native)', 'Mandarin Chinese (native)']],
+  ['Programming', ['Python', 'Java', 'C++', 'OpenAI API integration']],
+  ['Engineering', ['Autodesk Inventor', 'Fusion 360', 'AutoCAD', 'Prompt engineering']],
+];
+
+// Camera names and dates come from the photo files. The Boston photo already has its date printed on it.
+export const photos = [
+  { src: 'boston', w: 1600, h: 1200, title: 'Boston skyline', alt: 'Boston skyline across the Charles River with a red sailboat on the water', stamp: '', camera: 'Panasonic Lumix DMC-S3' },
+  { src: 'sunset', w: 1200, h: 1600, title: 'Sunset in a parking lot', alt: 'Two friends holding hands in a parking lot under an orange sunset', stamp: '2026 8 10', camera: 'Canon PowerShot ELPH 360 HS' },
+  { src: 'photobooth', w: 1206, h: 1588, title: 'Photo booth strips', alt: 'Photo booth strips from Houston laid out on a dark table beside a silver Lumix camera and a beaded strap', stamp: '', camera: '' },
+];
+
+export const contact = {
+  email: 'Catlin464@hotmail.com',
+  github: 'https://github.com/Shinoaluv',
+  vsco: 'https://vsco.co/catherines-digis/gallery',
+};

@@ -1,0 +1,20 @@
+// What each object on the desk says when you zoom in on it.
+// "main" objects open a full page. The rest are about me.
+export const hotspots = {
+  research: { main: true, name: 'Laptop', nav: 'Research', title: 'My research', text: 'I study how AI changes the way people work and communicate. I co-authored a paper accepted to ACM CHI 2027 and wrote a literature review now under review at IJSCAR.', to: '/research', cta: 'Open research' },
+  sotf: { main: true, name: 'Care package', nav: 'Nonprofit', title: 'Sound of the Future', text: 'My hearing-health nonprofit has reached 240K+ people and sent out 2,500+ care packages through 7 chapters in the U.S. and abroad.', to: '/projects', cta: 'Open projects' },
+  robot: { main: true, name: 'Robot', nav: 'Robotics', title: 'Team captain, VEX Robotics', text: 'Three VEX World Championship qualifications in a row, 25+ tournament championships, and younger teams I mentor along the way.', to: '/activities', cta: 'Open activities' },
+  honors: { main: true, name: 'Trophy', nav: 'Honors', title: 'Honors and awards', text: 'From a 2nd-place state finish in Science Olympiad Tower to the Everyday Young Hero Award, given to 50 honorees internationally.', to: '/honors', cta: 'Open honors' },
+  work: { main: true, name: 'Newspaper and parcels', nav: 'Work', title: 'Columnist and shop owner', text: 'I write a monthly tech column in English and Chinese for Southern News Group, and I run a resale business called Cat’s Shop.', to: '/experience', cta: 'Open work and service' },
+  camera: { main: true, name: 'Digital camera', nav: 'Photography', title: 'Meet my babies', text: 'I own two digital cameras. The Lumix has been with me since I was five, and it is where photography started for me.', to: '/photos', cta: 'Open photos' },
+  photos: { name: 'Photo prints', title: 'On my wall', text: 'Boston from across the river, a parking lot sunset, and photo booth strips from Houston.', to: '/photos', cta: 'Open photos' },
+  steamer: { name: 'Xiaolongbao', title: 'The soup dumpling problem', text: 'I tried to order xiaolongbao from an AI phone line and it couldn’t understand me. So I’m interviewing restaurant owners and building an app that listens better.', to: '/projects', cta: 'Open projects' },
+  drink: { name: 'Iced coffee', title: 'Always making a drink', text: 'I love coffee, and I love making different drinks. You can mix one yourself on my About page.', to: '/about#drinks', cta: 'Make a drink' },
+  cups: { name: 'Cup collection', title: 'Yes, I collect Starbucks cups', text: 'At this point it’s just a part of me.', to: '/about', cta: 'More about me' },
+  stage: { name: 'Mic and fan', title: '相声 and C-pop', text: 'I love xiangsheng (Chinese crosstalk comedy), stand-up, and C-pop. I’m really big on Chinese culture.', to: '/about', cta: 'More about me' },
+  snacks: { name: 'Snacks', title: 'Snack research', text: 'I’m a foodie, and I love trying exotic snacks. Most of them are Asian.', to: '/about', cta: 'More about me' },
+  ocean: { name: 'Seashell', title: 'Rather be snorkeling', text: 'I love the ocean, and I love snorkeling.', to: '/about', cta: 'More about me' },
+  makeup: { name: 'Lipstick', title: 'Makeup, by way of Douyin', text: 'I watch tutorials on Douyin and experiment with different products.', to: '/about', cta: 'More about me' },
+  cat: { name: 'The cat', title: 'You woke the cat', text: 'Cat as in Catherine, and as in Cat’s Shop. The bow is because I love Hello Kitty.', to: '/about', cta: 'More about me' },
+  lamp: { name: 'Lamp', action: 'theme' },
+};

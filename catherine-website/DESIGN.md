@@ -1,6 +1,13 @@
 # Design
-Preserve the incumbent blush-pink / plum identity and existing portrait. Use readable sans-serif typography, a restrained rose accent, and light/dark themes. Organize content as resume sections with a narrow heading column and wider role list; use fine separators rather than cards for every activity. Keep full dates and publication status visible. Mobile uses a single column and a collapsible navigation menu. All links and controls have visible keyboard focus; respect reduced motion.
+Catherine's desk: the homepage is a pink 3D desk (three.js, `src/desk/`) seen through a digital camera. Picking an object zooms in, frames it with focus brackets, and opens a short card that links to a full page. The lamp switches the site between day and night.
 
-Activities use rounded, alternating blush and white cards with subject-specific icons per user request. Evidence buttons use descriptive View labels; empty URLs remain disabled without status copy.
+- Colors: blush, hot pink, plum, with an orange camera date stamp for dates only.
+- Type: Bagel Fat One for headings, Onest for reading, DotGothic16 for date stamps.
+- Every object also has a button under the desk, and every page is in the top menu. `/everything` shows the whole résumé on one page.
+- If 3D can't load, a still picture of the desk appears. Reduced-motion settings turn off zooms and transitions.
 
-Whole-site refinement: rounded white navigation, rose-filled primary actions, framed arched portrait, icon-marked section headings, paper-style research entries, featured nonprofit panel, blush service panel, award grid, softly framed photography, and rose contact panel. Preserve the admissions-first order and all resume claims. Mobile collapses grids into one column.
+## Where to edit
+- Résumé text: `src/resumeData.js`
+- Buttons and links: `src/evidenceLinks.js`
+- What each desk object says: `src/desk/hotspots.js`
+- About me: `src/pages/pages.jsx`

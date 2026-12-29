@@ -48,7 +48,7 @@ export const evidenceLinks = {
   "Key Club": [],
   "Math UIL": [],
   "Rice Elite Tech Camp": [],
-  "Code 2 College": [],
+  "Code2College": [],
   "Pioneer Academics Alumni & Social Media Committee": [
     {
       "label": "View certificate",
@@ -57,8 +57,8 @@ export const evidenceLinks = {
   ],
   "Freelance photography": [
     {
-      "label": "View photography",
-      "url": ""
+      "label": "View photography portfolio",
+      "url": "https://vsco.co/catherines-digis/gallery"
     }
   ],
   "DoubleS": [
@@ -72,6 +72,17 @@ export const evidenceLinks = {
     }
   ],
   "YUBAI": [],
+  "Cat’s Shop": [],
+  "Southern News Group": [
+    {
+      "label": "Read English article",
+      "url": "/evidence/southern-news-group-english.pdf"
+    },
+    {
+      "label": "Read Chinese article",
+      "url": "/evidence/southern-news-group-chinese.pdf"
+    }
+  ],
   "Fang’s Bistro": [],
   "Freedomframe": [
     {
@@ -84,12 +95,5 @@ export const evidenceLinks = {
       "label": "View initiative",
       "url": "https://www.instagram.com/btlbetween_thelines/"
     }
-  ],
-  "Honors: VEX Robotics": [],
-  "Honors: Technology Student Association": [],
-  "Honors: Science Olympiad": [],
-  "Honors: Additional recognition": [],
-  "Skills: Languages": [],
-  "Skills: Programming": [],
-  "Skills: Engineering & design": []
+  ]
 };
