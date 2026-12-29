@@ -14,7 +14,7 @@ export const hotspots = {
   cups: { name: 'Cup collection', title: 'Yes, I collect Starbucks cups', text: 'At this point it’s just a part of me.', to: '/about?open=cups', cta: 'More about the cups' },
   stage: { name: 'Mic and fan', title: '相声 and C-pop', text: 'I love xiangsheng (Chinese crosstalk comedy), stand-up, and C-pop. I’m really big on Chinese culture.', to: '/about?open=comedy', cta: 'More about 相声 and C-pop' },
   snacks: { name: 'Snacks', title: 'Snack research', text: 'I’m a foodie, and I love trying exotic snacks. Most of them are Asian.', to: '/about?open=snacks', cta: 'Watch me try snacks' },
-  ocean: { name: 'Seashell', title: 'Rather be snorkeling', text: 'I love the ocean, and I love snorkeling.', to: '/about?open=ocean', cta: 'More about the ocean' },
+  ocean: { name: 'Seashell', title: 'Rather be snorkeling', text: 'I love the ocean, and I love snorkeling.', to: '/about?open=ocean', cta: 'See the underwater photos' },
   makeup: { name: 'Lipstick', title: 'Makeup, by way of Douyin', text: 'I watch tutorials on Douyin and experiment with different products.', to: '/about?open=makeup', cta: 'More about makeup' },
   cat: { name: 'The cat', title: 'You woke the cat', text: 'Cat as in Catherine, and as in Cat’s Shop. The bow is because I love Hello Kitty.', to: '/about?open=pink', cta: 'Meet Hello Kitty and me' },
   lamp: { name: 'Lamp', action: 'theme' },

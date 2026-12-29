@@ -34,10 +34,10 @@ const likes = [
   ['pink', 'Pink', 'And Hello Kitty', 'Pink is my favorite color. You may have noticed. I also love Hello Kitty, so of course we took a photo together.', [pic('hello-kitty', 'Me and Hello Kitty'), pic('cardigan', 'Pink cardigan, taken on my Lumix')]],
   ['snacks', '零食', 'Snacks', 'I love eating, and I especially love trying exotic snacks. Most of them are Asian.', [clip('snacks', 'Trying things on camera'), clip('unbox', 'A whole box to get through')]],
   ['drinks', '咖啡', 'Coffee and drinks', 'I love coffee, energy drinks, and making different drinks. You can mix one yourself at the bottom of this page.', [pic('coffee', 'Good vibes only'), clip('boba', 'Boba time')]],
-  ['comedy', '相声', 'Xiangsheng, 单口相声, 脱口秀, and C-pop', 'I’m really big on Chinese culture, and I love its comedy: two-person crosstalk, solo crosstalk, and stand-up. I love listening to music too, and I’m a big C-pop fan.'],
+  ['comedy', '相声', 'Xiangsheng, 单口相声, 脱口秀, and C-pop', 'I’m really big on Chinese culture, and I love its comedy: two-person crosstalk, solo crosstalk, and stand-up. I love listening to music too, and I’m a big C-pop fan.', [{ video: 'costume-change', w: 720, h: 540, text: 'Watch the costume change' }, { video: 'water-sleeves', w: 960, h: 540, text: 'Long sleeves in motion' }, pic('tea-ticket', 'Tea, and a ticket to the show', 1100, 825)]],
   ['cups', '杯子', 'Starbucks cups', 'I started collecting them because I love Starbucks. Now they’re just a part of me.'],
   ['makeup', '抖音', 'Makeup and Douyin', 'I love doing makeup. I watch tutorials on Douyin and experiment with different products.'],
-  ['ocean', '大海', 'The ocean', 'I love the ocean, and I love snorkeling.'],
+  ['ocean', '大海', 'The ocean', 'I love the ocean, and I love snorkeling.', [pic('snorkel-conch', 'Found a conch', 962, 1100), pic('snorkel-fish', 'The fish came to say hi', 962, 1100), pic('ocean-wave', 'Waist-deep in the clearest water', 1100, 962), pic('harbor', 'The harbor at dusk')]],
 ];
 const roll = [
   { img: '/photos/boston', w: 1600, h: 1200, text: 'Boston, from across the river', alt: 'Boston skyline across the Charles River with a red sailboat on the water' }, { img: '/photos/sunset', w: 1200, h: 1600, text: 'Sunset in a parking lot', alt: 'Two friends holding hands in a parking lot under an orange sunset' },
