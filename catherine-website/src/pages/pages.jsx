@@ -45,11 +45,16 @@ const pic = (img, text, w = 825, h = 1100) => ({ img, w, h, text }), clip = (vid
 const likes = [
   ['pink', 'Pink', 'And Hello Kitty', 'Pink is my favorite color. You may have noticed. I also love Hello Kitty, so of course we took a photo together.', [pic('hello-kitty', 'Me and Hello Kitty'), pic('cardigan', 'Pink cardigan, taken on my Lumix')]],
   ['snacks', '零食', 'Snacks', 'I love eating, and I especially love trying exotic snacks. Most of them are Asian.', [clip('snacks', 'Trying things on camera'), clip('unbox', 'A whole box to get through')]],
-  ['drinks', '咖啡', 'Coffee and drinks', 'I love coffee, energy drinks, and making different drinks. You can mix one yourself at the bottom of this page.', [clip('boba', 'Boba time')]],
+  ['drinks', '咖啡', 'Coffee and drinks', 'I love coffee, energy drinks, and making different drinks. You can mix one yourself at the bottom of this page.', [pic('coffee', 'Good vibes only'), clip('boba', 'Boba time')]],
   ['comedy', '相声', 'Xiangsheng, 单口相声, 脱口秀, and C-pop', 'I’m really big on Chinese culture, and I love its comedy: two-person crosstalk, solo crosstalk, and stand-up. I love listening to music too, and I’m a big C-pop fan.'],
   ['cups', '杯子', 'Starbucks cups', 'I started collecting them because I love Starbucks. Now they’re just a part of me.'],
   ['makeup', '抖音', 'Makeup and Douyin', 'I love doing makeup. I watch tutorials on Douyin and experiment with different products.'],
   ['ocean', '大海', 'The ocean', 'I love the ocean, and I love snorkeling.'],
+];
+const roll = [
+  pic('snow', 'Bundled up', 1100, 825), pic('dinner', 'Table for three'), pic('leopard', 'We coordinated'), pic('windy', 'The wind won', 1100, 825),
+  pic('classroom', 'Best friends, says the shirt', 1100, 995), pic('flowers-night', 'Flowers after dark'), pic('dots', 'Polka dots and sun'), pic('bus', 'Matching shirts on the bus', 1100, 825),
+  pic('cave', 'Flash on'), pic('class-selfie', 'Classroom selfie', 660, 1100),
 ];
 function Likes() {
   const [list, opened] = useOpened(likes.map(l => ({ id: l[0], l })));
@@ -60,8 +65,9 @@ export function About() {
     <p>My first camera is a Panasonic Lumix DMC-S3. I’ve had it since I was five, and it’s the reason I take photos at all. The second is a Canon PowerShot ELPH 360 HS that I bought with my own money. They’re like my babies.</p>
     <p>I also run Cat’s Shop, where I resell on Depop, Vinted, and eBay. I do my own product photography.</p><Go className="btn btn-line" to="/photos">See my photos</Go></div>
     <figure className="print tilt"><img src="/photos/photobooth.webp" width="1206" height="1588" alt="Photo booth strips on a dark table beside my silver Lumix camera" loading="lazy"/><figcaption>The Lumix, top right</figcaption></figure></section>;
+  const film = <section className="wrap block roll" id="roll"><h2>Camera roll</h2><p className="muted">Friends, dinners, and a lot of flash.</p><Media items={roll}/></section>;
   return <><PageHead title="About me" intro="The parts of me that don’t fit on a résumé."/>
-    {opened ? <><Likes/>{cams}</> : <>{cams}<Likes/></>}
+    {opened ? <><Likes/>{cams}{film}</> : <>{cams}{film}<Likes/></>}
     <section className="wrap block" id="mix"><h2>Make a drink</h2><p className="muted">I love coffee, energy drinks, and making different drinks. Your turn.</p><DrinkBar/></section></>;
 }
 

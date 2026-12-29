@@ -17,8 +17,8 @@ export function createDesk(canvas, { onHover, onPick, onReady, onFrame, night, r
   const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
   const sun = new THREE.DirectionalLight('#fff1e6', 2.1); sun.position.set(4.5, 8, 7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -6.5, right: 6.5, top: 6, bottom: -4, near: 1, far: 24 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 5;
   const fill = new THREE.HemisphereLight('#ffe3ec', '#c9779a', 0.7); scene.add(sun, fill);
-  let dead = false, dirty = true, pending = 4; const loader = new THREE.TextureLoader();
-  const loaded = () => { dirty = true; if (--pending === 0) onReady?.(); };
+  let dead = false, dirty = true, pending = 4, shown = false; const loader = new THREE.TextureLoader();
+  const loaded = () => { dirty = true; pending--; kick(); };
   const desk = buildDesk(loader, loaded); scene.add(desk.root);
   // reflections and soft light from a photo of a real room (CC0, Poly Haven)
   new EXRLoader().load('/desk/room.exr', t => { if (dead) return; t.mapping = THREE.EquirectangularReflectionMapping; const e = pm.fromEquirectangular(t); env.dispose(); env = e; scene.environment = e.texture; scene.environmentRotation.y = 2.2; t.dispose(); pm.dispose(); loaded(); }, undefined, loaded);
@@ -60,7 +60,7 @@ export function createDesk(canvas, { onHover, onPick, onReady, onFrame, night, r
     list.forEach(i => { const t = i.id === hovered || i.id === focus ? 1 : 0; if (Math.abs(t - i.hover) > 0.002) { i.hover += (t - i.hover) * (still ? 1 : 0.13); busy = true; } else i.hover = t; if (t && !still) busy = true; i.tick?.(still ? 0 : clock, i.hover); });
     const moving = busy || dirty; if (moving) renderer.shadowMap.needsUpdate = true;
     if (!still) busy = true; // the cat breathes and the dumplings steam, at half speed to save battery
-    if (moving || (busy && ++idle % 2)) { dirty = false; renderer.render(scene, cam); cam.updateMatrixWorld(); const t = focus || hovered; onFrame?.(t ? rect(t) : null); }
+    if (moving || (busy && ++idle % 2)) { dirty = false; renderer.render(scene, cam); cam.updateMatrixWorld(); const t = focus || hovered; onFrame?.(t ? rect(t) : null); if (!shown && pending <= 0) { shown = true; onReady?.(); } } // swap out the still picture only once the desk is drawn
     if (busy) kick();
   }
   function kick() { if (!raf && running && !dead) raf = requestAnimationFrame(frame); }
