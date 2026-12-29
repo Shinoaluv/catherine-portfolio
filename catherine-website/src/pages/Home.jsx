@@ -5,10 +5,10 @@ import { Go } from '../components/Go';
 import { education, skills } from '../resumeData';
 
 const picks = [
-  ['CHI 2027', 'A research paper accepted before graduation', 'Co-author on youth participatory research about AI mediation, begun at UC Santa Cruz’s Science Internship Program.', '/research'],
-  ['240K+', 'People reached by Sound of the Future', 'A hearing-health nonprofit with 7 chapters, 20+ partners, and 2,500+ care packages delivered.', '/projects'],
-  ['3 in a row', 'VEX World Championship qualifications', 'I captain the team: design, strategy, scouting, and mentoring younger teams.', '/activities'],
-  ['14,000+', 'Responses that shaped DoubleS', 'An ultra-thin, rechargeable tracking sticker, invited to the main stage in Skopje.', '/activities'],
+  ['CHI 2027', 'A research paper accepted before graduation', 'Co-author on youth participatory research about AI mediation, begun at UC Santa Cruz’s Science Internship Program.', '/research?open=chi-paper'],
+  ['240K+', 'People reached by Sound of the Future', 'A hearing-health nonprofit with 7 chapters, 20+ partners, and 2,500+ care packages delivered.', '/projects?open=sound-of-the-future'],
+  ['3 in a row', 'VEX World Championship qualifications', 'I captain the team: design, strategy, scouting, and mentoring younger teams.', '/activities?open=vex'],
+  ['14,000+', 'Responses that shaped DoubleS', 'An ultra-thin, rechargeable tracking sticker, invited to the main stage in Skopje.', '/activities?open=doubles'],
 ];
 export function Glance() {
   return <section id="education" className="glance wrap">
@@ -30,6 +30,6 @@ export const Home = props => <>
   <Glance/>
   <section className="picks wrap"><h2>Four things to know</h2>
     <ul>{picks.map(([n, t, d, to]) => <li key={n}><Go to={to}><b>{n}</b><span><strong>{t}</strong>{d}</span><ArrowRight size={22} aria-hidden="true"/></Go></li>)}</ul>
-    <a className="btn btn-line" href="/resume.pdf" target="_blank" rel="noreferrer">Read my résumé<FileText size={16} aria-hidden="true"/></a>
+    <a className="btn btn-line" href="/catherine-lin-resume.pdf" target="_blank" rel="noreferrer">Read my résumé<FileText size={16} aria-hidden="true"/></a>
   </section>
 </>;

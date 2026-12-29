@@ -19,7 +19,7 @@ export const sections = {
     intro: 'How AI is changing work, communication, and the roles people play.',
     items: [
       {
-        title: 'From Execution to Governance: How AI Reshapes Human Roles Across Career Stages',
+        id: 'governance-review', title: 'From Execution to Governance: How AI Reshapes Human Roles Across Career Stages',
         role: 'Research under Professor Süleyman Uludağ, University of Michigan',
         date: 'Nov 2025 – Present',
         status: 'Submitted to IJSCAR, under review',
@@ -30,7 +30,7 @@ export const sections = {
         ],
       },
       {
-        title: 'AI assistants for digital boundary communication and management',
+        id: 'chi-paper', title: 'AI assistants for digital boundary communication and management',
         role: 'Science Internship Program (SIP), University of California, Santa Cruz',
         date: 'Jun 2024 – Aug 2025',
         status: 'Co-authored paper accepted to ACM CHI 2027',
@@ -56,7 +56,7 @@ export const sections = {
     intro: 'Community needs and research questions I turned into something real.',
     items: [
       {
-        title: 'Sound of the Future',
+        id: 'sound-of-the-future', title: 'Sound of the Future',
         role: 'Cofounder & CEO',
         date: 'May 2025 – Present',
         lead: 'A nonprofit for hearing health and Deaf/hard-of-hearing advocacy.',
@@ -70,7 +70,7 @@ export const sections = {
         ],
       },
       {
-        title: 'AI & Asian Restaurant Technology Study',
+        id: 'restaurant-study', title: 'AI & Asian Restaurant Technology Study',
         role: 'Independent research',
         date: 'Jun 2026 – Present',
         lead: 'What happens when AI can’t understand “xiaolongbao”?',
@@ -82,7 +82,7 @@ export const sections = {
         ],
       },
       {
-        title: 'AI & Employment Research Initiative',
+        id: 'employment-research', title: 'AI & Employment Research Initiative',
         role: 'Independent research',
         date: 'May 2026 – Present',
         lead: 'Asking the people who hire what AI is changing.',
@@ -98,7 +98,7 @@ export const sections = {
     intro: 'Engineering, leadership, entrepreneurship, and creative work.',
     items: [
       {
-        title: 'VEX Robotics', kind: 'STEM', role: 'Team Captain', date: 'May 2024 – Present',
+        id: 'vex', title: 'VEX Robotics', kind: 'STEM', role: 'Team Captain', date: 'May 2024 – Present',
         bullets: [
           'Captain a nationally competitive robotics team, overseeing engineering design, build strategy, project planning, task delegation, and competition preparation.',
           'Direct on-field strategy by analyzing scouting data, robot capabilities, and alliance compositions to develop match plans and make real-time decisions under pressure.',
@@ -107,7 +107,7 @@ export const sections = {
         ],
       },
       {
-        title: 'DoubleS', kind: 'Ventures', role: 'Founder, consumer hardware startup', date: 'Jun 2026 – Present',
+        id: 'doubles', title: 'DoubleS', kind: 'Ventures', role: 'Founder, consumer hardware startup', date: 'Jun 2026 – Present',
         bullets: [
           'Founded a startup developing an ultra-thin, rechargeable tracking sticker for everyday items; led early prototyping integrating Bluetooth Low Energy (BLE), wireless charging, and a piezo buzzer.',
           'Validated market demand through 14,000+ responses and expressions of interest to guide product development.',
@@ -115,7 +115,7 @@ export const sections = {
         ],
       },
       {
-        title: 'Science Olympiad', kind: 'STEM', role: 'Social Media Director', date: 'Aug 2022 – Present',
+        id: 'science-olympiad', title: 'Science Olympiad', kind: 'STEM', role: 'Social Media Director', date: 'Aug 2022 – Present',
         bullets: [
           'Manage communications and community-building for an 85+ member team, including social media, team events, competition logistics, travel itineraries, and the after-school café.',
           'Selected among 15 of 85+ members to represent Bridgeland at the Texas State Tournament for four consecutive years.',
@@ -130,7 +130,7 @@ export const sections = {
         ],
       },
       {
-        title: 'Freelance photography', kind: 'Creative', role: 'Photographer', date: 'Aug 2021 – Present',
+        id: 'photography', title: 'Freelance photography', kind: 'Creative', role: 'Photographer', date: 'Aug 2021 – Present',
         bullets: [
           'Photograph portraits, cityscapes, nature, and special occasions; manage a VSCO portfolio and accept paid client bookings.',
           'Operate an eBay storefront selling original photography prints, managing online sales, customer service, order fulfillment, and storefront operations.',
@@ -175,14 +175,14 @@ export const sections = {
     intro: 'A newsroom, a restaurant, and two online shops.',
     items: [
       {
-        title: 'Southern News Group', role: 'Columnist', date: 'Jun 2026 – Present',
+        id: 'southern-news-group', title: 'Southern News Group', role: 'Columnist', date: 'Jun 2026 – Present',
         bullets: [
           'Draft monthly news articles in English and Chinese on emerging technology’s impact on society, including AI, human-computer interaction, and engineering.',
           'Conduct market research and local interviews to investigate technology’s impacts on Greater Houston communities.',
         ],
       },
       {
-        title: 'Cat’s Shop', role: 'Business Owner', date: 'Jun 2026 – Present',
+        id: 'cats-shop', title: 'Cat’s Shop', role: 'Business Owner', date: 'Jun 2026 – Present',
         bullets: [
           'Generated $800+ in revenue reselling personal clothing, cosmetics, and other unused goods across three platforms: Depop, Vinted, and eBay.',
           'Manage product photography, listings, pricing, customer inquiries, and negotiations; handle packaging, shipping, and tracking.',
@@ -264,7 +264,7 @@ export const honors = [
   { group: 'Science Olympiad', items: [
     ['2nd Place, Tower, Texas State Tournament, of 50 teams', 'State', '2025'],
     ['7th Place, Bungee Drop, Golden Gate Invitational, of 70 teams', 'National', '2026'],
-    ['Regional placements across multiple events', 'Regional', '2024 – 2026'],
+    ['8× placements across multiple events', 'Regional', '2024 – 2026'],
     ['15× placements across multiple events', 'District', '2024 – 2026'],
   ] },
 ];
@@ -279,6 +279,8 @@ export const skills = [
 export const photos = [
   { src: 'boston', w: 1600, h: 1200, title: 'Boston skyline', alt: 'Boston skyline across the Charles River with a red sailboat on the water', stamp: '', camera: 'Panasonic Lumix DMC-S3' },
   { src: 'sunset', w: 1200, h: 1600, title: 'Sunset in a parking lot', alt: 'Two friends holding hands in a parking lot under an orange sunset', stamp: '2026 8 10', camera: 'Canon PowerShot ELPH 360 HS' },
+  { src: '/media/flower-pink', w: 825, h: 1100, title: 'Pink gerbera, low light', alt: 'A pink gerbera daisy glowing against a dark room, with sunflowers behind it', stamp: '', camera: '' },
+  { src: '/media/flower-sun', w: 825, h: 1100, title: 'Sunflower, up close', alt: 'Close-up of a sunflower with pink gerberas and small white flowers', stamp: '', camera: '' },
   { src: 'photobooth', w: 1206, h: 1588, title: 'Photo booth strips', alt: 'Photo booth strips from Houston laid out on a dark table beside a silver Lumix camera and a beaded strap', stamp: '', camera: '' },
 ];
 
@@ -286,4 +288,21 @@ export const contact = {
   email: 'Catlin464@hotmail.com',
   github: 'https://github.com/Shinoaluv',
   vsco: 'https://vsco.co/catherines-digis/gallery',
+};
+
+// Photos and clips shown with each entry (matched by id). Files live in public/media/.
+// { img } is a photo, { video } is a short silent loop, and { film } is a full video with sound.
+export const media = {
+  'sound-of-the-future': [
+    { video: 'kprc', w: 960, h: 544, text: 'On KPRC 2 News' },
+    { img: 'sotf-frame', w: 825, h: 1100, text: 'Hear today, protect tomorrow' },
+    { img: 'sotf-mascot', w: 1100, h: 825, text: 'Our booth got a very orange visitor' },
+    { img: 'sotf-team', w: 825, h: 1100, text: 'Our team at TechFest Live' },
+    { video: 'cards', w: 960, h: 538, text: 'Handmade care cards' },
+    { img: 'sotf-kit', w: 825, h: 1100, text: 'What’s inside a care package' },
+    { video: 'walk', w: 540, h: 960, text: 'Carrying the sign in' },
+  ],
+  'restaurant-study': [{ film: 'bridgebite', w: 960, h: 540, text: 'My video about the app, BridgeBite (1 min, with sound)' }],
+  vex: [{ img: 'vex-award', w: 825, h: 1100, text: 'Award in hand, field behind us' }, { video: 'vex', w: 960, h: 540, text: 'One minute left on the clock' }],
+  'science-olympiad': [{ img: 'scioly-bridge', w: 825, h: 1100, text: 'The team by the Golden Gate Bridge' }],
 };
