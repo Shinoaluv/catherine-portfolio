@@ -228,6 +228,36 @@ function photoLine(loader, done) {
   g.userData.tick = (t, h) => { prints.forEach(([p, r], i) => { p.rotation.z = r + sin(t * 2.4 + i) * 0.05 * h; p.rotation.x = -sin(t * 1.9 + i) * 0.05 * h; }); }; return g;
 }
 
+// a drawn portrait in a gold frame, for Freedomframe
+function drawWoman(c, w, h) {
+  const s = w / 600; c.save(); c.scale(s, s); const H = h / s; const P = (fill, d) => { c.fillStyle = fill; c.fill(new Path2D(d)); }, L = (col, lw, d) => { c.strokeStyle = col; c.lineWidth = lw; c.lineCap = c.lineJoin = 'round'; c.stroke(new Path2D(d)); };
+  c.fillStyle = '#ffd9c2'; c.fillRect(0, 0, 600, H); c.fillStyle = '#ffb79a'; for (let i = 0; i < 24; i += 2) { const a = i / 24 * PI * 2, b = (i + 1) / 24 * PI * 2; c.beginPath(); c.moveTo(300, 235); c.lineTo(300 + cos(a) * 900, 235 + sin(a) * 900); c.lineTo(300 + cos(b) * 900, 235 + sin(b) * 900); c.fill(); }
+  c.fillStyle = '#fff2dc'; c.beginPath(); c.arc(300, 235, 178, 0, 7); c.fill();
+  P('#e0708f', `M0 690 Q150 610 320 660 T600 620 V${H} H0Z`); P('#b23a63', `M0 750 Q200 690 380 730 T600 700 V${H} H0Z`);
+  // hair blowing to one side
+  P('#2a1420', 'M300 92 C232 88 214 146 220 205 C224 262 206 300 172 330 C222 336 250 318 262 296 L340 296 C372 330 424 338 486 306 C452 304 436 284 452 262 C420 268 398 250 392 214 C392 140 366 94 300 92Z');
+  // trousers, shoes
+  P('#3a1c3f', 'M236 500 L364 500 C372 590 392 690 408 756 L322 756 L300 586 L278 756 L192 756 C208 690 228 590 236 500Z'); P('#2a1420', 'M184 756 H280 V776 H172 Q172 760 184 756Z M320 756 H416 Q428 760 428 776 H320Z'); L('#2a1230', 3, 'M300 540 V590');
+  // neck and shirt
+  P('#d99a78', 'M272 250 H328 V312 L300 344 L272 312Z'); P('#fff8f0', 'M262 304 L300 352 L338 304 L350 500 H250Z');
+  // arms on hips, then the blazer
+  P('#c81e5b', 'M218 318 C178 330 150 392 118 436 C108 452 112 466 126 474 L222 520 L238 484 L176 442 L236 372Z M382 318 C422 330 450 392 482 436 C492 452 488 466 474 474 L378 520 L362 484 L424 442 L364 372Z');
+  P('#d99a78', 'M214 484 C232 480 252 488 256 500 C250 516 228 524 212 516Z M386 484 C368 480 348 488 344 500 C350 516 372 524 388 516Z');
+  P('#e0326f', 'M264 300 C232 306 214 314 206 332 L238 420 L230 522 H286 L292 420Z M336 300 C368 306 386 314 394 332 L362 420 L370 522 H314 L308 420Z'); P('#a9174a', 'M264 300 L250 352 L268 364 L262 380 L292 424 L278 340Z M336 300 L350 352 L332 364 L338 380 L308 424 L322 340Z');
+  P('#f2b84b', 'M294 446 a7 7 0 1 0 -14 0 a7 7 0 1 0 14 0Z M294 482 a7 7 0 1 0 -14 0 a7 7 0 1 0 14 0Z'); P('#d99a78', 'M214 484 C232 480 252 488 256 500 C250 512 228 520 212 514Z M386 484 C368 480 348 488 344 500 C350 512 372 520 388 514Z');
+  // face, chin up
+  P('#e8ad8a', 'M246 176 C244 236 266 280 300 284 C334 280 356 236 354 176 C350 134 250 134 246 176Z'); P('#2a1420', 'M240 200 C236 140 262 116 306 116 C344 116 366 146 360 204 C352 178 336 160 318 152 C296 170 262 176 240 200Z');
+  L('#2a1420', 6, 'M264 192 Q276 184 288 190 M314 190 Q326 184 338 192'); L('#2a1420', 5, 'M266 210 Q277 202 288 210 M314 210 Q325 202 336 210'); c.fillStyle = '#2a1420'; [277, 325].forEach(x => { c.beginPath(); c.arc(x, 211, 5, 0, 7); c.fill(); }); L('#bf7d5e', 4, 'M301 212 Q308 230 298 234'); P('#c81e5b', 'M282 250 Q292 244 300 248 Q308 244 318 250 Q300 268 282 250Z'); c.fillStyle = 'rgba(224,80,110,.28)'; [262, 338].forEach(x => { c.beginPath(); c.ellipse(x, 232, 14, 9, 0, 0, 7); c.fill(); }); c.fillStyle = '#f2b84b'; [246, 354].forEach(x => { c.beginPath(); c.arc(x, 238, 7, 0, 7); c.fill(); });
+  c.restore();
+}
+function portrait() {
+  const g = group(), W = 0.84, D = 1.12, t = 0.12; const prof = new THREE.Shape(); prof.moveTo(0, 0); prof.lineTo(0, 0.05); prof.quadraticCurveTo(0.02, 0.05, 0.03, 0.075); prof.quadraticCurveTo(0.06, 0.12, 0.09, 0.09); prof.lineTo(0.1, 0.07); prof.lineTo(t, 0.065); prof.lineTo(t, 0); prof.lineTo(0, 0);
+  const gold = metal('#dda848', 0.26, { bumpMap: T.speckle(), bumpScale: 0.25 }); const side = (len, x, y, rz) => { const geo = new THREE.ExtrudeGeometry(prof, { depth: len + 2 * t, bevelEnabled: false, curveSegments: 10 }); const a = geo.attributes.position; for (let i = 0; i < a.count; i++) { const u = a.getX(i), v = a.getY(i), k = a.getZ(i) / (len + 2 * t); a.setXYZ(i, -(len / 2 + u) + k * (len + 2 * u), u, v); } geo.computeVertexNormals(); const m = gold.clone(); m.side = THREE.DoubleSide; mesh(geo, m, x, y, 0, g, 0, 0, rz); };
+  side(W, 0, D / 2, 0); side(W, 0, -D / 2, PI); side(D, -W / 2, 0, PI / 2); side(D, W / 2, 0, -PI / 2);
+  mesh(box(W + 0.1, D + 0.1, 0.03, 0.005), M.dark, 0, 0, 0.0, g); const m = 0.05; mesh(flat(W, D), std('#fffaf2', 0.95), 0, 0, 0.022, g).castShadow = false; mesh(flat(W - 2 * m, D - 2 * m), print(768, 1059, drawWoman, { roughness: 0.45, clearcoat: 0.7, clearcoatRoughness: 0.1 }), 0, 0, 0.026, g).castShadow = false;
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { mesh(ball(0.045, 24, 16), gold, a * (W / 2 + t / 2), b * (D / 2 + t / 2), 0.08, g); }); mesh(box(0.5, 0.085, 0.02, 0.008), print(500, 85, (c, w, h) => { c.fillStyle = '#e9c069'; c.fillRect(0, 0, w, h); c.fillStyle = '#4a2408'; c.font = `700 ${h * 0.62}px ${ON}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Freedomframe', w / 2, h * 0.54); }, { metalness: 0.4, roughness: 0.35 }), 0, -D / 2 - t / 2, 0.112, g);
+  g.userData.tick = (time, h) => { g.rotation.z = sin(time * 2.6) * 0.03 * h; }; return g;
+}
 // a glass-tube OPEN sign, for the restaurant job
 function openSign() {
   const g = group(), backing = phys('#3a1230', 0.3, { clearcoat: 1, clearcoatRoughness: 0.12 }); mesh(box(1.72, 0.72, 0.05, 0.02), backing, 0, 0, 0, g);
@@ -254,7 +284,7 @@ export function buildDesk(loader, done) {
   setup(); const root = new THREE.Group(); furniture(root);
   const items = {
     research: [laptop(), 0.05, 0.025, -0.35, 0.04, 1], honors: [trophy(), -3.65, 2.46, -1.95, 0, 1.05], cups: [cupShelf(), -1.72, 2.46, -1.95, 0, 1.02],
-    photos: [photoLine(loader, done), 2.35, 2.95, -2.3, 0, 1.08], lamp: [lamp(), -3.85, 0, -1.6, 0, 1.12], work: [newspaper(), -2.45, 0, -0.95, 0.12, 1], sign: [openSign(), 1.95, 1.62, -2.36, 0, 1],
+    photos: [photoLine(loader, done), 2.35, 2.95, -2.3, 0, 1.08], lamp: [lamp(), -3.85, 0, -1.6, 0, 1.12], work: [newspaper(), -2.45, 0, -0.95, 0.12, 1], freedom: [portrait(), -0.21, 3.28, -2.4, 0, 0.98], sign: [openSign(), 1.95, 1.62, -2.36, 0, 1],
     cat: [cat(), 2.05, 0, -1.2, -0.12, 1.05], robot: [robot(), 3.72, 0, -0.55, -0.5, 0.98], sotf: [carePackage(), -3.4, 0, 0.62, 0.32, 0.95],
     makeup: [makeup(), -2.5, 0, 1.92, 0.1, 1.05], steamer: [steamer(), -1.02, 0, 1.32, 0, 0.82], stage: [micAndFan(), 0.12, 0, 1.62, -0.05, 0.88], camera: [digicam(), 2.72, 0, 0.72, -0.2, 0.88],
     drink: [icedDrink(), 1.5, 0, 1.9, 0, 0.86], snacks: [snacks(), 3.75, 0, 1.75, -0.25, 0.86], ocean: [shell(), 2.6, 0, 1.92, -0.1, 0.72],

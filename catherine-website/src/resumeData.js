@@ -209,7 +209,7 @@ export const sections = {
     intro: 'Photography and local organizing that bring people together.',
     items: [
       {
-        title: 'Freedomframe', role: 'Founder & Photographer', date: 'Apr 2026 – Present',
+        id: 'freedomframe', title: 'Freedomframe', role: 'Founder & Photographer', date: 'Apr 2026 – Present',
         bullets: [
           'Founded a global photography and storytelling initiative documenting women entrepreneurs, leaders, artists, and changemakers; recruit photographers, writers, and ambassadors to expand coverage across communities.',
           'Photograph and interview featured women; direct visual storytelling, social media, partnerships, and publication of their stories across digital platforms.',

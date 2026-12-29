@@ -18,9 +18,12 @@ export function Activities() {
   const [k, setK] = useState('All'); const { items, title, intro } = sections.activities;
   return <><PageHead title={title} intro={intro}><Filter label="Filter activities" options={['All', 'STEM', 'Leadership', 'Ventures', 'Creative']} value={k} onChange={setK}/></PageHead><div className="wrap"><Entries items={items.filter(i => k === 'All' || i.kind === k)} more="More activities"/></div></>;
 }
-export const Experience = () => <><PageHead title="Work and service" intro="A bilingual column, a restaurant, two online shops, and two community projects."/>
-  <section className="wrap block"><h2>{sections.work.title}</h2><Entries items={sections.work.items} level={3}/></section>
-  <section className="wrap block"><h2>{sections.service.title}</h2><p className="muted">{sections.service.intro}</p><Entries items={sections.service.items} level={3}/></section></>;
+export function Experience() {
+  const [, opened] = useOpened(sections.service.items);
+  const work = <section className="wrap block"><h2>{sections.work.title}</h2><Entries items={sections.work.items} level={3}/></section>;
+  const service = <section className="wrap block"><h2>{sections.service.title}</h2><p className="muted">{sections.service.intro}</p><Entries items={sections.service.items} level={3}/></section>;
+  return <><PageHead title="Work and service" intro="A bilingual column, a restaurant, two online shops, and two community projects."/>{opened ? <>{service}{work}</> : <>{work}{service}</>}</>;
+}
 
 function HonorList({ level = 'All' }) {
   return honors.map(g => { const rows = g.items.filter(i => level === 'All' || i[1] === level); return rows.length > 0 && <section key={g.group} className="honor"><h2>{g.group}</h2><ul>{rows.map(([t, l, y]) => <li key={t + l + y}><span>{t}</span><span className="lvl">{l}</span><span className="stamp">{y}</span></li>)}</ul></section>; });

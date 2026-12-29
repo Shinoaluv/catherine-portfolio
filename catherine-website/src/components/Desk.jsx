@@ -47,7 +47,7 @@ export function Desk({ dark, toggleTheme }) {
 
   return <div className="desk">
     <div className={`stage ${ready ? 'is-ready' : ''} ${open ? 'is-open' : ''}`}>
-      <img className="poster" src={dark ? '/desk-night.webp' : '/desk-day.webp'} alt="A pink desk in 3D with a laptop, camera, robot, care package, trophy, newspaper, restaurant OPEN sign, drinks, snacks, and a sleeping cat"/>
+      <img className="poster" src={dark ? '/desk-night.webp' : '/desk-day.webp'} alt="A pink desk in 3D with a laptop, camera, robot, care package, trophy, newspaper, restaurant OPEN sign, framed portrait of a strong woman, drinks, snacks, and a sleeping cat"/>
       {!failed && <canvas ref={canvas} aria-hidden="true"/>}
       <div className="brackets" ref={brackets} aria-hidden="true"><i/><i/><i/><i/>{hover && !open && <span>{hotspots[hover].name}{hover === 'lamp' ? (dark ? ': lights on' : ': lights off') : ''}</span>}</div>
       <span className="date-stamp" aria-hidden="true">{today}</span>
