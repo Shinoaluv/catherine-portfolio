@@ -294,6 +294,6 @@ export const media = {
     { video: 'walk', w: 540, h: 960, text: 'Carrying the sign in' },
   ],
   'restaurant-study': [{ film: 'bridgebite', w: 960, h: 540, text: 'My video about the app, BridgeBite (1 min, with sound)' }],
-  vex: [{ img: 'vex-selfie', w: 825, h: 1100, text: 'Tongues out, award in hand' }, { img: 'vex-award', w: 825, h: 1100, text: 'Award in hand, field behind us' }, { video: 'vex', w: 960, h: 540, text: 'One minute left on the clock' }],
+  vex: [{ img: 'vex-selfie', w: 825, h: 1100, text: 'Tongues out, award in hand' }, { video: 'vex', w: 960, h: 540, text: 'One minute left on the clock' }],
   'science-olympiad': [{ img: 'scioly-bridge', w: 825, h: 1100, text: 'The team by the Golden Gate Bridge' }],
 };
