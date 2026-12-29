@@ -189,7 +189,7 @@ export const sections = {
         ],
       },
       {
-        title: 'Fang’s Bistro', role: 'Restaurant Operations Assistant', date: 'Apr 2026 – Present',
+        id: 'fangs-bistro', title: 'Fang’s Bistro', role: 'Restaurant Operations Assistant', date: 'Apr 2026 – Present',
         bullets: [
           'Created and manage the restaurant’s Instagram; produce promotional content and redesigned menus to strengthen its visual identity and customer outreach.',
           'Support front-of-house operations by greeting customers, answering phones, processing orders, and coordinating DoorDash and third-party delivery services.',

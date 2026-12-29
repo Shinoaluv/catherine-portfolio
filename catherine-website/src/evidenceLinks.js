@@ -1,4 +1,5 @@
 // Add your links in the empty url fields below. Change labels or add more { label, url } entries as needed.
+// Add article and date to a link to start a new headline above it (see Southern News Group).
 // Web links use https://; local files in public/evidence/ use /evidence/filename.pdf.
 export const evidenceLinks = {
   "Bridgeland High School": [
@@ -7,7 +8,16 @@ export const evidenceLinks = {
       "url": "/evidence/catherine-transcript.jpg"
     }
   ],
-  "From Execution to Governance: How AI Reshapes Human Roles Across Career Stages": [],
+  "From Execution to Governance: How AI Reshapes Human Roles Across Career Stages": [
+    {
+      "label": "Read my article about it",
+      "url": "/evidence/southern-news-group-entry-level-english.pdf"
+    },
+    {
+      "label": "Read it in Chinese",
+      "url": "/evidence/southern-news-group-entry-level-chinese.pdf"
+    }
+  ],
   "AI and Workforce Readiness for Computer Scientists Across Career Stages": [
     {
       "label": "View my research",
@@ -75,11 +85,23 @@ export const evidenceLinks = {
   "Cat’s Shop": [],
   "Southern News Group": [
     {
-      "label": "Read English article",
+      "article": "When AI Takes Over Entry-Level White-Collar Work, Where Do Newcomers Begin?",
+      "date": "Dec 2026",
+      "label": "Read in English",
+      "url": "/evidence/southern-news-group-entry-level-english.pdf"
+    },
+    {
+      "label": "Read in Chinese",
+      "url": "/evidence/southern-news-group-entry-level-chinese.pdf"
+    },
+    {
+      "article": "When AI Cannot Understand Xiaolongbao",
+      "date": "Oct 2026",
+      "label": "Read in English",
       "url": "/evidence/southern-news-group-english.pdf"
     },
     {
-      "label": "Read Chinese article",
+      "label": "Read in Chinese",
       "url": "/evidence/southern-news-group-chinese.pdf"
     }
   ],

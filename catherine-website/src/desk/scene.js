@@ -6,7 +6,7 @@ import { buildDesk } from './objects';
 
 const HOME = { pos: new THREE.Vector3(0, 4.7, 13), look: new THREE.Vector3(0, 1.42, 0) };
 // a few things sit behind others, so look at those from higher up
-const TILT = { cat: [-0.3, 0.75], work: [-0.1, 0.6], research: [0, 0.5], robot: [-0.15, 0.45], steamer: [0, 0.55] };
+const TILT = { cat: [-0.3, 0.75], work: [-0.1, 0.6], research: [0, 0.5], robot: [-0.15, 0.45], steamer: [0, 0.55], sign: [-0.1, 0.12] };
 const ease = t => 1 - Math.pow(1 - t, 4);
 
 export function createDesk(canvas, { onHover, onPick, onReady, onFrame, night, reduced }) {

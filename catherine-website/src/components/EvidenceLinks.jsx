@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { ArrowUpRight, FileText } from 'lucide-react';
 import { evidenceLinks } from '../evidenceLinks';
 
@@ -16,6 +17,6 @@ export function EvidenceLinks({ entry }) {
   if (!links.length) return null;
   return <div className="evidence" role="group" aria-label={`Links for ${entry}`}>
     {links.map(l => { const href = usableUrl(l.url); const Icon = href.startsWith('/') ? FileText : ArrowUpRight;
-      return <a key={l.url} className="btn btn-line" href={href} target="_blank" rel="noreferrer">{l.label}<Icon size={16} aria-hidden="true"/></a>; })}
+      return <Fragment key={l.url}>{l.article && <p className="article"><strong>{l.article}</strong> <span className="stamp">{l.date}</span></p>}<a className="btn btn-line" href={href} target="_blank" rel="noreferrer">{l.label}<Icon size={16} aria-hidden="true"/></a></Fragment>; })}
   </div>;
 }

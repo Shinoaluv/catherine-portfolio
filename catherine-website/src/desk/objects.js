@@ -228,6 +228,20 @@ function photoLine(loader, done) {
   g.userData.tick = (t, h) => { prints.forEach(([p, r], i) => { p.rotation.z = r + sin(t * 2.4 + i) * 0.05 * h; p.rotation.x = -sin(t * 1.9 + i) * 0.05 * h; }); }; return g;
 }
 
+// a glass-tube OPEN sign, for the restaurant job
+function openSign() {
+  const g = group(), backing = phys('#3a1230', 0.3, { clearcoat: 1, clearcoatRoughness: 0.12 }); mesh(box(1.72, 0.72, 0.05, 0.02), backing, 0, 0, 0, g);
+  const glow = c => phys(c, 0.18, { clearcoat: 1, emissive: c, emissiveIntensity: 0.9 }), red = glow('#ff3d6e'), warm = glow('#ff9a4d'); const z = 0.06, w = 0.27, h = 0.36;
+  const frame = []; for (let i = 0; i <= 96; i++) { const a = i / 96 * PI * 2, p = 0.3, q = v => Math.sign(v) * Math.pow(Math.abs(v), p); frame.push([q(cos(a)) * 0.79, q(sin(a)) * 0.29, z]); } mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(frame.slice(0, -1).map(p => V(...p)), true), 260, 0.017, 12, true), warm, 0, 0, 0, g);
+  const line = (x, pts) => { const c = new THREE.CurvePath(); for (let i = 1; i < pts.length; i++) c.add(new THREE.LineCurve3(V(x + pts[i - 1][0] * w, pts[i - 1][1] * h, z), V(x + pts[i][0] * w, pts[i][1] * h, z))); for (let i = 1; i < pts.length; i++) mesh(new THREE.TubeGeometry(c.curves[i - 1], 2, 0.022, 14), red, 0, 0, 0, g); pts.forEach(p => mesh(ball(0.022, 14, 10), red, x + p[0] * w, p[1] * h, z, g)); };
+  const loop = (x, fn, closed, n = 28) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: n }, (_, i) => { const [a, b] = fn(i / (closed ? n : n - 1)); return V(x + a * w, b * h, z); }), closed), 90, 0.022, 14, closed), red, 0, 0, 0, g);
+  loop(-0.555, t => [cos(t * PI * 2) * 0.5, sin(t * PI * 2) * 0.5], true); line(-0.185, [[-0.45, -0.5], [-0.45, 0.5]]); loop(-0.185, t => [-0.45 + Math.pow(sin(t * PI), 0.6) * 0.86, 0.5 - t * 0.56], false);
+  line(0.185, [[0.42, 0.5], [-0.42, 0.5], [-0.42, -0.5], [0.42, -0.5]]); line(0.185, [[-0.42, 0.02], [0.3, 0.02]]); line(0.555, [[-0.45, -0.5], [-0.45, 0.5], [0.45, -0.5], [0.45, 0.5]]);
+  [[-0.8, 0.3], [0.8, 0.3], [-0.8, -0.3], [0.8, -0.3]].forEach(([x, y]) => mesh(cyl(0.022, 0.022, 0.13, 20), M.brass, x, y, -0.02, g, PI / 2)); mesh(tube([[0.7, -0.35, 0], [0.74, -0.5, -0.03], [0.8, -0.56, -0.05], [0.79, -0.6, -0.08]], 0.011, 30), M.dark, 0, 0, 0, g);
+  const light = new THREE.PointLight('#ff5d7e', 0.5, 4, 1.8); light.position.set(0, 0, 0.45); g.add(light); let base = 0.9;
+  g.userData.setNight = on => { base = on ? 1.7 : 0.9; light.intensity = on ? 5 : 0.5; red.emissiveIntensity = warm.emissiveIntensity = base; }; g.userData.tick = (t, a) => { const f = 1 + a * (0.35 + (sin(t * 23) > 0.93 ? -0.7 : 0)); red.emissiveIntensity = base * f; }; return g;
+}
+
 function furniture(root) {
   const oak = phys('#ffffff', 0.5, { map: T.wood('#dcae7f', '#a06d42', 1.6, 1.5), bumpMap: T.woodBump(1.6, 1.5), bumpScale: 0.8, clearcoat: 0.25, clearcoatRoughness: 0.45 }); const top = mesh(slab(9.4, 5.0, 0.2, 0.14, 0.03), oak, 0, -0.2, 0, root); { const uv = top.geometry.attributes.uv, p = top.geometry.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / 9.4 + 0.5, (p.getZ(i) + p.getY(i)) / 5 + 0.5); }
   const lacquer = phys('#e58fae', 0.42, { clearcoat: 0.5, clearcoatRoughness: 0.35, bumpMap: T.speckle(), bumpScale: 0.12 }); mesh(box(9.0, 0.62, 4.6, 0.03), lacquer, 0, -0.51, 0, root); [-2.95, 0, 2.95].forEach(x => { mesh(box(2.8, 0.46, 0.05, 0.02), lacquer, x, -0.5, 2.31, root); mesh(lathe([[0.035, 0], [0.025, 0.02], [0.05, 0.035], [0.066, 0.065], [0.05, 0.095], [0, 0.1]], 32), M.brass, x, -0.5, 2.335, root, PI / 2); });
@@ -240,7 +254,7 @@ export function buildDesk(loader, done) {
   setup(); const root = new THREE.Group(); furniture(root);
   const items = {
     research: [laptop(), 0.05, 0.025, -0.35, 0.04, 1], honors: [trophy(), -3.65, 2.46, -1.95, 0, 1.05], cups: [cupShelf(), -1.72, 2.46, -1.95, 0, 1.02],
-    photos: [photoLine(loader, done), 2.35, 2.95, -2.3, 0, 1.08], lamp: [lamp(), -3.85, 0, -1.6, 0, 1.12], work: [newspaper(), -2.45, 0, -0.95, 0.12, 1],
+    photos: [photoLine(loader, done), 2.35, 2.95, -2.3, 0, 1.08], lamp: [lamp(), -3.85, 0, -1.6, 0, 1.12], work: [newspaper(), -2.45, 0, -0.95, 0.12, 1], sign: [openSign(), 1.95, 1.62, -2.36, 0, 1],
     cat: [cat(), 2.05, 0, -1.2, -0.12, 1.05], robot: [robot(), 3.72, 0, -0.55, -0.5, 0.98], sotf: [carePackage(), -3.3, 0, 0.95, 0.32, 0.95],
     makeup: [makeup(), -2.05, 0, 1.75, 0.1, 1.05], steamer: [steamer(), -1.15, 0, 1.12, 0, 0.82], stage: [micAndFan(), 0.2, 0, 1.6, -0.05, 0.88], camera: [digicam(), 2.4, 0, 0.75, -0.2, 0.88],
     drink: [icedDrink(), 1.25, 0, 0.85, 0, 0.86], snacks: [snacks(), 3.75, 0, 1.75, -0.25, 0.86], ocean: [shell(), 2.3, 0, 1.9, -0.1, 0.72],
@@ -254,5 +268,5 @@ export function buildDesk(loader, done) {
     const hit = new THREE.Mesh(new THREE.BoxGeometry(size.x * 0.96, size.y, size.z * 0.96), new THREE.MeshBasicMaterial({ visible: false })); hit.position.copy(center); hit.userData.id = id; root.add(hit);
     out[id] = { id, obj: o, hit, center, size, hover: 0, tick: o.userData.tick };
   });
-  return { root, items: out, setNight: items.lamp[0].userData.setNight };
+  return { root, items: out, setNight: on => { items.lamp[0].userData.setNight(on); items.sign[0].userData.setNight(on); } };
 }
