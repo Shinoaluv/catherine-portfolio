@@ -16,4 +16,4 @@ Catherine's desk: the homepage is a pink 3D desk (three.js, `src/desk/`) seen th
 - Photos and clips live in `public/media/`; `media` in `src/resumeData.js` says which entry shows which file.
 - Desk objects link with `?open=<entry id>`, so the clicked activity comes first. Ids are in `src/resumeData.js`; links are in `src/desk/hotspots.js`.
 - Drink mixer: names are in `src/components/DrinkBar.jsx` (36 combinations, each with its own name). The 3D glass is `src/desk/drink.js`.
-- Résumé: replace `public/catherine-lin-resume.pdf`. The web copy leaves out the home address and phone.
+- Résumé: replace `public/catherine-lin-resume.pdf`. It is the full résumé, exactly as Catherine sent it.

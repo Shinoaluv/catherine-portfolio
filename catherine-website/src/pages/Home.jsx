@@ -8,7 +8,7 @@ const picks = [
   ['CHI 2027', 'A research paper accepted before graduation', 'Co-author on youth participatory research about AI mediation, begun at UC Santa Cruz’s Science Internship Program.', '/research?open=chi-paper'],
   ['240K+', 'People reached by Sound of the Future', 'A hearing-health nonprofit with 7 chapters, 20+ partners, and 2,500+ care packages delivered.', '/projects?open=sound-of-the-future'],
   ['3 in a row', 'VEX World Championship qualifications', 'I captain the team: design, strategy, scouting, and mentoring younger teams.', '/activities?open=vex'],
-  ['14,000+', 'Responses that shaped DoubleS', 'An ultra-thin, rechargeable tracking sticker, invited to the main stage in Skopje.', '/activities?open=doubles'],
+  ['14,000+', 'Responses that shaped Double S', 'An ultra-thin, rechargeable tracking sticker, invited to the main stage in Skopje.', '/activities?open=doubles'],
 ];
 export function Glance() {
   return <section id="education" className="glance wrap">

@@ -71,7 +71,7 @@ export const evidenceLinks = {
       "url": "https://vsco.co/catherines-digis/gallery"
     }
   ],
-  "DoubleS": [
+  "Double S": [
     {
       "label": "View video",
       "url": "https://drive.google.com/file/d/1tmK2D9JswtvjkSOlvU1K2GKtRu3xiF2b/view?usp=sharing"

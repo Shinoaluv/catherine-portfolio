@@ -63,7 +63,7 @@ export const sections = {
         stats: [['240K+', 'people reached'], ['2,500+', 'care packages'], ['50+', 'campaigns'], ['7', 'chapters, 2 of them international']],
         bullets: [
           'Expanded to 5 U.S. and 2 international chapters, reached 240K+ people through community initiatives and media outreach, and distributed 2,500+ care packages and 500+ care cards.',
-          'Produced 50+ hearing-health campaigns through school and community programs; presented at STEMGO Pro TechFest and TechFest Live Expo; published educational podcasts across Spotify, iHeartRadio, Substack, and YouTube.',
+          'Produced 50+ hearing-health campaigns through school and community programs; presented at STEM Go Pro TechFest and TechFest Live Expo; published educational podcasts across Spotify, iHeartRadio, Substack, and YouTube.',
           'Built 20+ partnerships, including Kendra Scott, the Hearing Health Institute (care package supplies and a monthly blog for its newsletter), and Hearing the Call (care package distribution across the U.S. and internationally, and its speaker events).',
           'Raised $5,000+ through Benevity and fundraisers; secured sponsorships from Costco, Home Depot, Hopdoddy, Half Price Books, Shake Shack, Impulse Academy, and JK Hair Salon.',
           'Invited to a KPRC 2 news interview and featured on KPFT Houston radio.',
@@ -107,11 +107,11 @@ export const sections = {
         ],
       },
       {
-        id: 'doubles', title: 'DoubleS', kind: 'Ventures', role: 'Founder, consumer hardware startup', date: 'Jun 2026 – Present',
+        id: 'doubles', title: 'Double S', kind: 'Ventures', role: 'Founder, consumer hardware startup', date: 'Jun 2026 – Present',
         bullets: [
           'Founded a startup developing an ultra-thin, rechargeable tracking sticker for everyday items; led early prototyping integrating Bluetooth Low Energy (BLE), wireless charging, and a piezo buzzer.',
           'Validated market demand through 14,000+ responses and expressions of interest to guide product development.',
-          'Selected for Startup Live Launch at Startup Revolution AI Summit 2026, a program attracting 200 startup applications, with an invitation to present DoubleS on the main stage in Skopje.',
+          'Selected for Startup Live Launch at Startup Revolution AI Summit 2026, a program attracting 200 startup applications, with an invitation to present Double S on the main stage in Skopje.',
         ],
       },
       {
